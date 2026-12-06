@@ -1,0 +1,71 @@
+/* ==================
+  GENERELLT FÖR HELA SIDAN
+===================== */
+*{
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+:root {
+    --bg-color: #ffffff;
+    --dark-blue: #1F4C6B;
+    --light-blue: #EAF2FA;
+    --light-yellow: #FBF5EB;
+
+}
+
+body {
+    color: black;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.25rem;
+    line-height: 1.25;
+    background-color: var(--bg-color);
+}  
+
+header {
+    background-color: var(--dark-blue);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.3rem 1rem;
+    color: white;
+    font-weight: 600;
+}
+
+
+
+/* ==================
+  ID:s
+===================== */
+
+#menu-dropdown {
+    display: none;
+}
+
+#header-right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+
+
+/* ==================
+  CLASSES - EGENSKAPER
+===================== */
+
+.white-button-border {
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid white;
+    border-radius: 5px;
+    gap: 0.3rem;
+    padding: 0.5rem;
+}
+
+.icon-30px {
+    width: 30px;
+    height: auto;
+}
