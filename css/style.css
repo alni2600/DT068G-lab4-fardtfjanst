@@ -31,24 +31,49 @@ header {
     padding: 0.3rem 1rem;
     color: white;
     font-weight: 600;
+    position: relative;
 }
 
-
+main {
+    display: flex;
+    flex-direction: column;
+}
 
 /* ==================
   ID:s
 ===================== */
-
-#menu-dropdown {
-    display: none;
-}
-
 #header-right {
     display: flex;
     align-items: center;
     gap: 1.5rem;
 }
 
+#nav-ul {
+    /* Visas inte som standard */
+    display: none;
+    flex-direction: column;
+    
+    /* style */
+    list-style-type: none;
+    background-color: white;
+    width: 100%;
+    
+    /* position */
+    position: absolute;
+    z-index: 1; 
+    left: 0;
+    top: 100%;
+}
+
+#nav-ul li {
+    border-bottom: 1px solid grey;
+    padding: 1rem;
+}
+
+/* när menyn är öppen */
+#nav-ul.is-open {
+    display: flex; 
+}
 
 
 /* ==================
@@ -65,7 +90,10 @@ header {
     padding: 0.5rem;
 }
 
+/* gör svg-ikoner 30px höga */
 .icon-30px {
-    width: 30px;
-    height: auto;
+    height: 30px;
+    width: auto;
 }
+
+
