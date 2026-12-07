@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/normalize.css">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- JavaScript -->
+    <script src="js/main.js" defer></script>
+    <!-- Webbplatsens titel -->
+    <title>Boka ny resa</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+
+</head>
+<body>
+    <header>    
+        <!-- logotypen -->
+        <a href="index.html"><img src="images/are-logo.svg" alt="Startsida" id="logotyp"></a>
+       
+        <!-- nav-lista som döljs i mobilvy -->
+        <nav>
+            <ul id="nav-ul">
+                <li><a href="index.html">Färdtjänst</a></li>
+                <li><a href="index.html">Färdtjänst</a></li>
+            </ul>
+        </nav>
+
+        <div id="header-right">
+            <!-- Konto-ikonen-->
+            <a href="account.html"><img src="images/account-white.svg" alt="Mitt konto" id="account-icon" class="icon-30px"></a>
+            <!-- Sökfält -->
+            <div id="search-container" class="white-button-border">
+                <img src="images/search-white.svg" alt="Sök" id="search-icon" class="icon-30px">
+                <input type="text" id="search-input" placeholder="Sök">
+            </div>
+            <!-- hamburgermenyn -->
+            <a id="burger-menu" class="white-button-border"><img src="images/menu-white.svg" alt="menu-icon" class="icon-30px">Meny</a>
+        </div>
+        
+    </header>
+
+    <main>  
+         <h1>Boka ny resa</h1>
+
+         <!-- Bokningsformulär -->
+         <form>
+            <!-- Avresa -->
+            <label for="from"><img src="images/car-directions-black.svg" class="icon-30px">Från:</label>
+            <br>
+            <input type="text" id="from" name="from" placeholder="Upphämtningsadress">
+            <br>
+            <!-- Ankomstdestination -->
+            <label for="to"><img src="images/position-black.svg" class="icon-30px">Till:</label>
+            <br>
+            <input type="text" id="to" name="to" placeholder="Ankomstdestination">
+            <br>
+            <!-- Upphämtningstid -->
+            <label for="time"><img src="images/watch-black.svg" class="icon-30px">När jag vill resa:</label>
+            <br>
+            <input type="datetime-local" id="time" name="time">
+            <br>
+            <!-- Passagerare -->
+            <fieldset>
+                <legend><img src="images/person-add-black.svg"  class="icon-30px">Vem ska resa?</legend>
+                <div>
+                    <input type="radio" id="alone" name="passengers" value="Jag reser ensam" checked>
+                    <label for="alone">Jag reser ensam</label>
+                    <br>
+                    <input type="radio" id="assistant" name="passengers" value="Jag reser med ledsagare">
+                    <label for="assistant">Jag reser med ledsagare</label>
+                    <br>
+                    <input type="radio" id="companion" name="passengers" value="Jag reser med annan">
+                    <label for="companion">Jag reser med annan</label>
+                </div>
+            </fieldset> 
+            <!-- Returresa -->
+            <fieldset>
+                <legend><img src="images/return-arrows-black.svg"  class="icon-30px">Returresa</legend>
+                <div>
+                    <input type="radio" id="oneway" name="return" value="Resan är endast en väg" checked>
+                    <label for="oneway">Resan är endast en väg</label>
+                    <br>
+                    <input type="radio" id="roundtrip" name="return" value="Lägg till en returresa">
+                    <label for="roundtrip">Lägg till en returresa</label>
+                </div>
+            </fieldset> 
+            <!-- Submit-knapp -->
+            
+
+         </form>
+
+
+
+
+    </main>
+    
+</body>
+</html>
