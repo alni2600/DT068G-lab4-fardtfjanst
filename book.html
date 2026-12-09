@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="css/style.css">
     <!-- JavaScript -->
     <script src="js/main.js" defer></script>
+    <script src="js/maps.js" defer></script>
     <!-- Webbplatsens titel -->
     <title>Boka ny resa</title>
     <!-- Google Fonts -->
@@ -28,7 +29,7 @@
         <nav>
             <ul id="nav-ul">
                 <li><a href="index.html">Färdtjänst</a></li>
-                <li><a href="index.html">Färdtjänst</a></li>
+                <li><a href="book.html">Boka färdtjänst</a></li>
             </ul>
         </nav>
 
@@ -50,17 +51,22 @@
          <h1>Boka ny resa</h1>
 
          <!-- Bokningsformulär -->
-         <form>
+         <form id="booking-form">
             <!-- Avresa -->
             <label for="from"><img src="images/car-directions-black.svg" class="icon-30px">Från:</label>
             <br>
-            <input type="text" id="from" name="from" placeholder="Upphämtningsadress">
+            <input type="text" id="from" name="from" placeholder="Ex. Gata 1, 123 45 Stad">
             <br>
             <!-- Ankomstdestination -->
             <label for="to"><img src="images/position-black.svg" class="icon-30px">Till:</label>
             <br>
-            <input type="text" id="to" name="to" placeholder="Ankomstdestination">
+            <input type="text" id="to" name="to" placeholder="Ex. Gata 2, 123 45 Stad">
             <br>
+
+            <!-- testar att öppna i google maps -->
+            <button type="button" id="show-map">Visa karta</button>
+            <br>
+
             <!-- Upphämtningstid -->
             <label for="time"><img src="images/watch-black.svg" class="icon-30px">När jag vill resa:</label>
             <br>
