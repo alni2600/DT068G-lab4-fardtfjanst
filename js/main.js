@@ -1,6 +1,6 @@
 "use strict";
 
-//hämtar från html och lagrar i variabler
+//MENYN - hämtar från DOM och lagrar i variabler
 const burgerMenu = document.getElementById("burger-menu");
 const navUlEl = document.getElementById("nav-ul");
 
@@ -15,3 +15,4 @@ burgerMenu.addEventListener("click", event => {
     event.preventDefault();
     displayMenu();
 })
+

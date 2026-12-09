@@ -9,6 +9,7 @@
     <!-- JavaScript -->
     <script src="js/main.js" defer></script>
     <script src="js/maps.js" defer></script>
+    <script src="js/form.js" defer></script>
     <!-- Webbplatsens titel -->
     <title>Boka ny resa</title>
     <!-- Google Fonts -->
@@ -52,6 +53,8 @@
 
          <!-- Bokningsformulär -->
          <form id="booking-form">
+            <!-- för eventuella felmeddelanden -->
+            <ul id="errorlist"></ul>
             <!-- Avresa -->
             <label for="from"><img src="images/car-directions-black.svg" class="icon-30px">Från:</label>
             <br>
@@ -63,14 +66,20 @@
             <input type="text" id="to" name="to" placeholder="Ex. Gata 2, 123 45 Stad">
             <br>
 
-            <!-- testar att öppna i google maps -->
+            <!-- Öppna resa i google maps -->
             <button type="button" id="show-map">Visa karta</button>
             <br>
 
-            <!-- Upphämtningstid -->
-            <label for="time"><img src="images/watch-black.svg" class="icon-30px">När jag vill resa:</label>
+            <!-- Avresedatum -->
+            <label for="date"><img src="images/calendar-black.svg" class="icon-30px">Avresedatum:</label>
             <br>
-            <input type="datetime-local" id="time" name="time">
+            <input type="date" id="date" name="date">
+            <br>
+            <!-- Upphämtningstid -->
+            <label for="time"><img src="images/watch-black.svg" class="icon-30px">Upphämtningstid:</label>
+            <br>
+            <!-- Step = ger möjlighet att välja intervaller om 10 minuter, inte varje hel minut -->
+            <input type="time"  step="300" id="time" name="time">
             <br>
             <!-- Passagerare -->
             <fieldset>
@@ -86,6 +95,24 @@
                     <label for="companion">Jag reser med annan</label>
                 </div>
             </fieldset> 
+            <!-- Hjälpmedel -->
+            <fieldset>
+                <legend><img src="images/wheelchair-black.svg"  class="icon-30px">Hjälpmedel</legend>
+                <div>
+                    <input type="radio" id="no-aid" name="aid" value="Inget hjälpmedel" checked>
+                    <label for="no-aid">Inget hjälpmedel</label>
+                    <br>
+                    <input type="radio" id="wheelchair" name="aid" value="Rullstol">
+                    <label for="wheelchair">Rullstol</label>
+                    <br>
+                    <input type="radio" id="rollator" name="aid" value="Rollator">
+                    <label for="rollator">Rollator</label>
+                    <br>
+                    <input type="radio" id="other-aid" name="aid" value="Annat hjälpmedel">
+                    <label for="other-aid">Annat hjälpmedel</label>
+                    <br>
+                </div>
+            </fieldset>
             <!-- Returresa -->
             <fieldset>
                 <legend><img src="images/return-arrows-black.svg"  class="icon-30px">Returresa</legend>
@@ -98,11 +125,23 @@
                 </div>
             </fieldset> 
             <!-- Submit-knapp -->
-            
-
+            <button type="submit" id="submit-button"><img src="images/check-white.svg"  class="icon-30px">Bekräfta bokning</button>
          </form>
 
+         <!-- KORT till MINA RESOR, ska flyttas till annan sida när funktion är på plats -->
+         <section class="my-trip-card-container"> 
+            <h2 id="dayDateYearH2"></h2>
+            <div class="my-trip-card-yellow">
+                <p>Från:</p>
+                <p>Till: </p>
+                <p>Tid: </p>
+                <p>Passagerare: </p>
+                <p>Hjälpmedel: </p>
+                <p>Returresa: </p>
+            </div>
+        </section>
 
+        <button type="button" id="cancel-trip"><img src="images/close-white.svg"  class="icon-30px">Avboka resan</button>
 
 
     </main>
