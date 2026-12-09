@@ -73,13 +73,13 @@
             <!-- Avresedatum -->
             <label for="date"><img src="images/calendar-black.svg" class="icon-30px">Avresedatum:</label>
             <br>
-            <input type="date" id="date" name="date">
+            <input type="date"  id="date" name="date">
             <br>
             <!-- Upphämtningstid -->
             <label for="time"><img src="images/watch-black.svg" class="icon-30px">Upphämtningstid:</label>
             <br>
-            <!-- Step = ger möjlighet att välja intervaller om 10 minuter, inte varje hel minut -->
-            <input type="time"  step="300" id="time" name="time">
+            <!-- Step = 5-minutersintervaller -->
+            <input type="time" step="300" id="time" name="time">
             <br>
             <!-- Passagerare -->
             <fieldset>
@@ -132,11 +132,10 @@
          <section class="my-trip-card-container"> 
             <h2 id="dayDateYearH2"></h2>
             <div class="my-trip-card-yellow">
-                <p>Från:</p>
-                <p>Till: </p>
-                <p>Tid: </p>
-                <p>Passagerare: </p>
-                <p>Hjälpmedel: </p>
+                <p id="fromP"></p>
+                <p id="toP"></p>
+                <p id="passengerP"></p>
+                <p id="aidP"></p>
                 <p>Returresa: </p>
             </div>
         </section>
