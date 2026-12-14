@@ -6,6 +6,7 @@ const fromInput = document.querySelector("#from");
 const toInput = document.querySelector("#to");
 const dateInput = document.querySelector("#date");
 const timeInput = document.querySelector("#time");
+const otherInfoInput = document.querySelector("#other-info");
 
 
 
@@ -120,6 +121,7 @@ function createTripCard() {
     let to = toInput.value;
     let date = dateInput.value;
     let time = timeInput.value;
+    let otherInfo = otherInfoInput.value;
     const passengers = document.querySelector('input[name="passengers"]:checked').value;
     const aid = document.querySelector('input[name="aid"]:checked').value;
    
@@ -136,7 +138,8 @@ function createTripCard() {
     document.getElementById("fromP").innerHTML = `Från: ${from}.`;
     document.getElementById("toP").innerHTML = `Till: ${to}.`;
     document.getElementById("passengerP").innerHTML = `Resenär(er): ${passengers}.`;
-    document.getElementById("aidP").innerHTML = `Hjälpmedel: ${aid}.`;   
+    document.getElementById("aidP").innerHTML = `Hjälpmedel: ${aid}.`;
+    document.getElementById("otherP").innerHTML = `Övrig information: ${otherInfo}.`;   
     // Lägg till rese-kortet i historiken
     // saveHistory();
 }

@@ -49,99 +49,119 @@
     </header>
 
     <main>  
-         <h1>Boka ny resa</h1>
+        <div id="main-container"> 
+            <h1>Boka ny resa</h1>
 
-         <!-- Bokningsformulär -->
-         <form id="booking-form">
-            <!-- för eventuella felmeddelanden -->
-            <ul id="errorlist"></ul>
-            <!-- Avresa -->
-            <label for="from"><img src="images/car-directions-black.svg" class="icon-30px">Från:</label>
-            <br>
-            <input type="text" id="from" name="from" placeholder="Ex. Gata 1, 123 45 Stad">
-            <br>
-            <!-- Ankomstdestination -->
-            <label for="to"><img src="images/position-black.svg" class="icon-30px">Till:</label>
-            <br>
-            <input type="text" id="to" name="to" placeholder="Ex. Gata 2, 123 45 Stad">
-            <br>
-
-            <!-- Öppna resa i google maps -->
-            <button type="button" id="show-map">Visa karta</button>
-            <br>
-
-            <!-- Avresedatum -->
-            <label for="date"><img src="images/calendar-black.svg" class="icon-30px">Avresedatum:</label>
-            <br>
-            <input type="date"  id="date" name="date">
-            <br>
-            <!-- Upphämtningstid -->
-            <label for="time"><img src="images/watch-black.svg" class="icon-30px">Upphämtningstid:</label>
-            <br>
-            <!-- Step = 5-minutersintervaller -->
-            <input type="time" step="300" id="time" name="time">
-            <br>
-            <!-- Passagerare -->
-            <fieldset>
-                <legend><img src="images/person-add-black.svg"  class="icon-30px">Vem ska resa?</legend>
+            <!-- Bokningsformulär -->
+            <form id="booking-form">
+                <!-- för eventuella felmeddelanden -->
+                <ul id="errorlist"></ul>
+               
+                <!-- Avresa -->
                 <div>
-                    <input type="radio" id="alone" name="passengers" value="Jag reser ensam" checked>
-                    <label for="alone">Jag reser ensam</label>
+                    <label for="from"><img src="images/car-directions-black.svg" class="icon-30px">Från:</label>
                     <br>
-                    <input type="radio" id="assistant" name="passengers" value="Jag reser med ledsagare">
-                    <label for="assistant">Jag reser med ledsagare</label>
-                    <br>
-                    <input type="radio" id="companion" name="passengers" value="Jag reser med annan">
-                    <label for="companion">Jag reser med annan</label>
+                    <input type="text" id="from" name="from" placeholder="Ex. Gata 1, 123 45 Stad">
                 </div>
-            </fieldset> 
-            <!-- Hjälpmedel -->
-            <fieldset>
-                <legend><img src="images/wheelchair-black.svg"  class="icon-30px">Hjälpmedel</legend>
+                
+                <!-- Ankomstdestination -->
+                 <div>
+                    <label for="to"><img src="images/position-black.svg" class="icon-30px">Till:</label>
+                    <br>
+                    <input type="text" id="to" name="to" placeholder="Ex. Gata 2, 123 45 Stad">
+                </div>
+                
+                <!-- Öppna resa i google maps -->
+                <button type="button" id="show-map" class="blue-buttons">Visa karta</button>
+                
+                <!-- Avresedatum -->
                 <div>
-                    <input type="radio" id="no-aid" name="aid" value="Inget hjälpmedel" checked>
-                    <label for="no-aid">Inget hjälpmedel</label>
+                    <label for="date"><img src="images/calendar-black.svg" class="icon-30px">Avresedatum:</label>
                     <br>
-                    <input type="radio" id="wheelchair" name="aid" value="Rullstol">
-                    <label for="wheelchair">Rullstol</label>
-                    <br>
-                    <input type="radio" id="rollator" name="aid" value="Rollator">
-                    <label for="rollator">Rollator</label>
-                    <br>
-                    <input type="radio" id="other-aid" name="aid" value="Annat hjälpmedel">
-                    <label for="other-aid">Annat hjälpmedel</label>
-                    <br>
+                    <input type="date"  id="date" name="date">
                 </div>
-            </fieldset>
-            <!-- Returresa -->
-            <fieldset>
-                <legend><img src="images/return-arrows-black.svg"  class="icon-30px">Returresa</legend>
+                
+                <!-- Upphämtningstid -->
                 <div>
-                    <input type="radio" id="oneway" name="return" value="Resan är endast en väg" checked>
-                    <label for="oneway">Resan är endast en väg</label>
+                    <label for="time"><img src="images/watch-black.svg" class="icon-30px">Upphämtningstid:</label>
+                    <!-- Step = 5-minutersintervaller -->
                     <br>
-                    <input type="radio" id="roundtrip" name="return" value="Lägg till en returresa">
-                    <label for="roundtrip">Lägg till en returresa</label>
+                    <input type="time" step="300" id="time" name="time">
                 </div>
-            </fieldset> 
-            <!-- Submit-knapp -->
-            <button type="submit" id="submit-button"><img src="images/check-white.svg"  class="icon-30px">Bekräfta bokning</button>
-         </form>
 
-         <!-- KORT till MINA RESOR, ska flyttas till annan sida när funktion är på plats -->
-         <section class="my-trip-card-container"> 
-            <h2 id="dayDateYearH2"></h2>
-            <div class="my-trip-card-yellow">
-                <p id="fromP"></p>
-                <p id="toP"></p>
-                <p id="passengerP"></p>
-                <p id="aidP"></p>
-                <p>Returresa: </p>
-            </div>
-        </section>
+                <!-- Passagerare -->
+                <fieldset>
+                    <legend><img src="images/person-add-black.svg"  class="icon-30px">Vem ska resa?</legend>
+                    <div>
+                        <input type="radio" id="alone" name="passengers" value="Jag reser ensam" checked>
+                        <label for="alone">Jag reser ensam</label>
+                        <br>
+                        <input type="radio" id="assistant" name="passengers" value="Jag reser med ledsagare">
+                        <label for="assistant">Jag reser med ledsagare</label>
+                        <br>
+                        <input type="radio" id="companion" name="passengers" value="Jag reser med annan">
+                        <label for="companion">Jag reser med annan</label>
+                    </div>
+                </fieldset> 
+                
+                <!-- Hjälpmedel -->
+                <fieldset>
+                    <legend><img src="images/wheelchair-black.svg"  class="icon-30px">Hjälpmedel</legend>
+                    <div>
+                        <input type="radio" id="no-aid" name="aid" value="Inget hjälpmedel" checked>
+                        <label for="no-aid">Inget hjälpmedel</label>
+                        <br>
+                        <input type="radio" id="wheelchair" name="aid" value="Rullstol">
+                        <label for="wheelchair">Rullstol</label>
+                        <br>
+                        <input type="radio" id="rollator" name="aid" value="Rollator">
+                        <label for="rollator">Rollator</label>
+                        <br>
+                        <input type="radio" id="other-aid" name="aid" value="Annat hjälpmedel">
+                        <label for="other-aid">Annat hjälpmedel</label>
+                        <br>
+                    </div>
+                </fieldset>
+                
+                <!-- Returresa -->
+                <fieldset>
+                    <legend><img src="images/return-arrows-black.svg"  class="icon-30px">Returresa</legend>
+                    <div>
+                        <input type="radio" id="oneway" name="return" value="Resan är endast en väg" checked>
+                        <label for="oneway">Resan är endast en väg</label>
+                        <br>
+                        <input type="radio" id="roundtrip" name="return" value="Lägg till en returresa">
+                        <label for="roundtrip">Lägg till en returresa</label>
+                    </div>
+                </fieldset> 
 
-        <button type="button" id="cancel-trip"><img src="images/close-white.svg"  class="icon-30px">Avboka resan</button>
+                <!-- Textfält för övrig information -->
+                <div>
+                    <label for="other-info">Övrig information:</label>
+                    <br>
+                    <textarea id="other-info" name="other-info">
+                    </textarea>
+                </div>
+                
+                <!-- Submit-knapp -->
+                <button type="submit" id="submit-button" class="blue-buttons"><img src="images/check-white.svg"  class="icon-30px">Granska och boka</button>
+            </form>
 
+            <!-- KORT till MINA RESOR, ska flyttas till annan sida när funktion är på plats -->
+            <section class="my-trip-card-container"> 
+                <h2 id="dayDateYearH2"></h2>
+                <div class="my-trip-card-yellow">
+                    <p id="fromP"></p>
+                    <p id="toP"></p>
+                    <p id="passengerP"></p>
+                    <p id="aidP"></p>
+                    <p>Returresa: </p>
+                    <p id="otherP"></p>
+                </div>
+            </section>
+
+            <button type="button" id="cancel-trip" class="blue-buttons"><img src="images/close-white.svg"  class="icon-30px">Avboka resan</button>
+        </div>
 
     </main>
     
