@@ -107,6 +107,10 @@ p {
     padding: 1rem;
 }
 
+#nav-ul a {
+    gap: 15px;
+}
+
 /* när menyn är öppen */
 #nav-ul.is-open {
     display: flex; 
@@ -168,6 +172,13 @@ p {
 .list-style-none {
     list-style: none;
 }
+
+/* tar bort linjen på en länk */
+.text-deco-none {
+    text-decoration: none;
+    color: black;
+}
+
 
 /* gör till flex och centrerar innehållet i höjdled */
 .flex-center {
