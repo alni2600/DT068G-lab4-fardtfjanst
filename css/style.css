@@ -43,7 +43,7 @@ main {
     padding: 1rem 1rem 3rem 1rem;
     margin: auto;
     /* begränsar radlängden till max 65 tecken */
-    width: min(100%, 65ch);
+    width: min(100%, 40ch);
     /* fyller ut skärmen */
     flex-grow: 1;
 }
@@ -63,16 +63,22 @@ footer {
 footer a {
     color: white;
 }
-footer h2 {
- font-size: 1.25rem;
-}
+
+/* Alla direkt nedstigande div:ar får gap */
 footer > div {
     gap: 1rem;
 }
 
 p {    
     /* begränsar radlängden till max 65 tecken */
-    width: min(100%, 60ch);
+    width: min(100%, 40ch);
+    margin-top: 0.2rem;
+    margin-bottom: 1rem;
+}
+
+h2, h3 {
+    font-size: 1.25rem;
+    padding-bottom: 0;
 }
 
 
@@ -162,6 +168,25 @@ p {
     max-width: 400px;
 
 }
+
+.yellow-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--light-yellow);
+    padding: 1rem;
+    margin: 1rem;
+    border-radius: 10px;
+    gap: 0.5rem;
+}
+
+.yellow-card a {
+    gap: 15px;
+}
+
+.yellow-card div {
+    justify-content: space-between;
+}
+
 /* gör svg-ikoner 30px höga */
 .icon-30px {
     height: 30px;
@@ -190,6 +215,27 @@ p {
     display: flex;
     flex-direction: column;
     justify-content: center;
+}
+
+.flex-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+/* Padding top */
+.pt05 {
+    padding-top: 0.5rem;
+}
+.pt1 {
+    padding-top: 1rem;
+}
+.pt2 {
+    padding-top: 2rem;
+}
+
+.ml2{
+    margin-left: 2rem;
 }
 
 @media (min-width: 550px) {

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/normalize.css">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- JavaScript -->
+    <script src="js/main.js" defer></script>
+    <!-- JQuery och egen js-fil för smooth scrolling -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <script src="js/scroll.js" defer></script>
+    <!-- Webbplatsens titel -->
+    <title>Information om färdtjänst</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+</head>
+
+<body>
+    <header>    
+        <!-- logotypen -->
+        <a href="index.html"><img src="images/are-logo.svg" alt="Startsida" id="logotyp"></a>
+       
+        <!-- nav-lista som döljs i mobilvy -->
+        <nav>
+            <ul id="nav-ul">
+                <li><a href="book.html" class="text-deco-none flex-center"><img src="images/car-black-add.svg" alt="">Boka färdtjänst</a></li>
+                <li><a href="my-trips.html" class="text-deco-none flex-center"><img src="images/car-black.svg" alt="">Mina resor</a></li>
+                <li><a href="account.html" class="text-deco-none flex-center"><img src="images/account-black.svg" alt="">Mitt konto</a></li>
+                <li><a href="contact.html" class="text-deco-none flex-center"><img src="images/phone-black.svg" alt="">Kontakt och hjälp</a></li>
+                <li><a href="info.html" class="text-deco-none flex-center"><img src="images/info-black.svg" alt="">Information om färdtjänst</a></li>
+            </ul>
+        </nav>
+
+        <div id="header-right">
+            <!-- Konto-ikonen-->
+            <a href="account.html"><img src="images/account-white.svg" alt="Mitt konto" id="account-icon" class="icon-30px"></a>
+            <!-- Sökfält -->
+            <div id="search-container" class="white-button">
+                <img src="images/search-white.svg" alt="Sök" id="search-icon" class="icon-30px">
+                <input type="text" id="search-input" placeholder="Sök">
+            </div>
+            <!-- hamburgermenyn -->
+            <a id="burger-menu" class="white-button"><img src="images/menu-white.svg" alt="menu-icon" class="icon-30px">Meny</a>
+        </div>
+        
+    </header>
+
+    <main>  
+         <h1>Information om färdtjänst</h1>
+
+            <a href="#text1" class="text-deco-none">
+                <div class="yellow-card">
+                    <div class="flex-row">
+                        <h2>Vad är färdtjänst?</h2>
+                        <img src="images/arrow-black.svg" class="icon-30px" alt="">
+                    </div>
+                    <p>Om du inte klarar av att åka med den vanliga kollektivtrafiken kan du ansöka om...</p>
+                </div>
+            </a>
+
+            <a href="#text2" class="text-deco-none">
+                <div class="yellow-card">
+                    <div class="flex-row">
+                        <h2>Vad krävs för att få färdtjänst?</h2>
+                        <img src="images/arrow-black.svg" class="icon-30px" alt="">
+                    </div>
+                    <p>Färdtjänst är en del av kollektivtrafiken och är till för de personer som på grund av...</p>
+                </div>
+            </a>
+
+            <a href="#text3" class="text-deco-none">
+                <div class="yellow-card">
+                    <div class="flex-row">
+                        <h2>När är man inte berättigad färdtjänst?</h2>
+                        <img src="images/arrow-black.svg" class="icon-30px" alt="">
+                    </div>
+                    <p>Det kan vara bra att veta följande. Färdtjänst beviljas inte på grund av att det inte finns...</p>
+                </div>
+            </a>
+
+            <a href="#text4" class="text-deco-none">
+                <div class="yellow-card">
+                    <div class="flex-row">
+                        <h2>Hur fungerar färdtjänst?</h2>
+                        <img src="images/arrow-black.svg" class="icon-30px" alt="">
+                    </div>
+                    <p>Länstrafiken, en del av Region Jämtland Härjedalen, har i uppdrag att upphandla...</p>
+                </div>
+            </a>
+
+            <a href="#text5" class="text-deco-none">
+                <div class="yellow-card">
+                    <div class="flex-row">
+                        <h2>Hur ansöker jag om färdtjänst?</h2>
+                        <img src="images/arrow-black.svg" class="icon-30px" alt="">
+                    </div>
+                    <p>Ansökan om färdtjänst görs till Region Jämtland Härjedalen. Länstrafiken som är...</p>
+                </div>
+            </a>
+
+
+            <h2 id="text1" class="pt1">Vad är färdtjänst?</h2>
+            <p>Färdtjänst är en del av kollektivtrafiken och är till för de personer som på grund av ett funktionshinder har väsentliga svårigheter att åka med den allmänna kollektivtrafiken. Reglerna för färdtjänst finns i Lag om färdtjänst (1997:736).</p>
+
+            <h2 id="text2" class="pt2">Vad krävs för att få färdtjänst?</h2>
+            <p>Lag om färdtjänst anger att man för att beviljas färdtjänst ska ha en  funktionsnedsättning som inte är tillfällig och som medför att man har väsentliga svårigheter att förflytta sig på egen hand eller att använda allmänna kommunikationer. Svårigheterna skall vara betydande. Det avgörande är personens förmåga att utifrån sin funktionsnedsättning använda allmänna kommunikationer.</p>
+
+            <h2 id="text3" class="pt2">När är man inte berättigad färdtjänst?</h2>
+            <p>Det kan vara bra att veta följande. Färdtjänst beviljas inte på grund av att:</p> 
+            <ul class="ml2">
+                <li>det inte finns kollektivtrafik där man bor eller att det är dålig turtäthet.</li>
+                <li>man inte kan köra bil eller saknar tillgång till bil.</li>
+                <li>man har uppnått hög ålder.</li>
+                <li>man har ett tillfälligt funktionshinder med en beräknad varaktighet understigande tre månader.</li>
+                <li>man har svårigheter att ta sig till vissa platser eller har svårt att göra inköp och bära sina varor.</li>
+            </ul>
+
+            <h2 id="text4" class="pt2">Hur fungerar färdtjänst?</h2>
+            <p>Länstrafiken, en del av Region Jämtland Härjedalen, har i uppdrag att  upphandla transporterna. Transporterna utförs av olika trafikföretag.  Resan sker med fordon anpassade till funktionshindrades behov.
+            <p>Liksom i annan kollektivtrafik är grunden för färdtjänst att man åker  tillsammans med andra resenärer. Färdtjänst skall inte jämföras med  den service som erbjuds av taxi. </p> 
+            <p>Resor i färdtjänsten samplaneras när detta är möjligt och man samåker med andra. Detta kan innebära att du inte får åka önskad avresetid,  utan resan kan både tidigare- och senareläggas. Det kan också innebära  en del omvägar*, väntetid och att avresetiden kan komma att justeras. Ensamåkning beviljas endast om detta krävs av medicinska skäl.</p> 
+            <p>Den anpassning av ordinarie kollektivtrafik som successivt genomförs för att göra den tillgänglig även för personer med funktionsnedsättning kan innebära att färdtjänstresan kommer att ske i kombination med andra färdmedel som till exempel buss eller tåg i linjetrafik.</p>
+            <p>Avgörande vid val av färdmedel är dina förutsättningar att resa med hänsyn till dina funktionsnedsättningar.</p>
+            <p>För att säkerställa kvalitén i färdtjänstresorna görs telefonintervjuer med resenärer, de utförs av ett fristående företag på uppdrag av Länstrafiken i samarbete med branschorganisationen Svensk kollektivtrafik.</p> 
+            <p>*0–60 min restid, max 100% påslag på restiden. Mer än 60 min restid, max 50% påslag på restiden.</p> 
+
+            <h2 id="text5" class="pt2">Hur ansöker jag om färdtjänst?</h2>
+            <p>Ansökan om färdtjänst görs till Region Jämtland Härjedalen. Länstrafiken som är en del av Region Jämtland Härjedalen har fått i uppdrag att göra utredningar samt fatta beslut om rätt till färdtjänst föreligger enligt färdtjänstlagen (Lag om färdtjänst 1997:736). </p>
+            <p><a href="https://ltr.se/core/files/Ans%C3%B6kan%20om%20f%C3%A4rdtj%C3%A4nst%2020260330.pdf">Ansökningsblanketten för färdtjänst hittar du här</a>. Du kan också ringa till färdtjänsthandläggarna (063-554 13 40) och få blanketten hemskickad. Telefontid vardagar kl 9-12 samt 13-15.</p>
+            <p>Färdtjänstlagen tillsammans med riktlinjer utfärdade av Länstrafiken utgör grunden för bedömning om du beviljas färdtjänst samt vilka villkor som ska gälla för din färdtjänst. Handläggningstid för din ansökan är upp till 4 veckor*.</p>
+            <p>Om du beviljas färdtjänst blir du samtidigt registrerad hos BC Reseservice**. Reseservice är den beställningscentral dit du ringer och beställer dina resor.</p>
+            <p>* Handläggningstiden är som längst under semestertid (juli-aug) samt vid jul-nyår.</p>
+            <p>** BC Reseservice: Regionens beställningscentral som sköter beställningar av färdtjänst.</p>
+            
+
+            
+            
+       
+    </main>
+
+    <footer>
+        <div class="flex-column">    
+            <!-- logotypen -->
+            <a href="index.html"><img src="images/are-logo.svg" alt="Startsida" id="footer-logotyp"></a>
+
+            <p>"Tillsammans skapar vi en hållbar framtid för alla i en storslagen miljö."</p>
+        </div>
+
+        <div class="flex-column">
+            <div>
+                <h2>Kontakta oss</h2>
+                <ul class="list-style-none">
+                    <li>
+                        <a href="tel:+4647-16100" class="flex-center"><img src="images/phone-white.svg" alt="" class="icon-30px">0647-161 00</a>
+                    </li>
+                    <li><a href="mailto:fardtjanst@are.se" class="flex-center"><img src="images/email-at-white.svg" alt="" class="icon-30px">fardtjanst@are.se</a></li>
+                </ul>
+            </div>
+       
+            <div>
+                <h2>Om webbplatsen</h2>
+                <a href="">Tillgänglighetsredogörelse</a>
+             </div>
+        </div>
+
+    </footer>
+    
+</body>
+</html>
