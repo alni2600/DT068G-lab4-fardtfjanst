@@ -7,7 +7,9 @@ const toInput = document.querySelector("#to");
 const dateInput = document.querySelector("#date");
 const timeInput = document.querySelector("#time");
 const otherInfoInput = document.querySelector("#other-info");
-
+const roundTripInput = document.querySelector("#roundtrip");
+const onewayInput = document.querySelector("#oneway");
+const returnTripContainer = document.querySelector("#return-trip-container");
 
 
 const returnInput = document.querySelector("#return");
@@ -24,6 +26,12 @@ const minuteNow = String(today.getMinutes()).padStart(2, "0");
 
 //ERRORS/VALIDERING
 const errorListUl = document.querySelector("#errorlist");
+
+// Array som används för felmeddelanden
+let errorsArr = [];
+
+// Array som innehåller sparade resor
+let historyArr = [];
 
 //gör att formulärets datumfält börjar med dagens datum och att inget tidigare datum kan väljas
 function formMinDate () {
@@ -58,11 +66,19 @@ function getWeekday() {
     return weekday;
 }
 
-// Array som används för felmeddelanden
-let errorsArr = [];
+// funktion för att visa returrese-fältet
+function returnTrip (){
+    //kollar om radioknappen returresa är ibockad
+    if (roundTripInput.checked){
+        //om den är det visas datum och tid för returresa
+        returnTripContainer.style.display = "flex";
+    } else {
+        //annars blir den dold, som den var från början
+        returnTripContainer.style.display = "none";
+    }
+}
 
-// Array som innehåller sparade resor
-let historyArr = [];
+returnTrip();
 
 //validerar formuläret
 function validateForm() {
@@ -124,14 +140,8 @@ function createTripCard() {
     let otherInfo = otherInfoInput.value;
     const passengers = document.querySelector('input[name="passengers"]:checked').value;
     const aid = document.querySelector('input[name="aid"]:checked').value;
-   
-    // let returnTrip = returnInput.value;
 
     let veckodag = getWeekday();
-
-    //kollar vilka värden jag får ut
-
-    // console.log(returnTrip);
 
     //h2-rubriken t.ex. "Fredag 4/12, 2026"
     document.getElementById("dayDateYearH2").innerHTML = `${veckodag}, ${date}, kl. ${time}.`;
@@ -140,6 +150,7 @@ function createTripCard() {
     document.getElementById("passengerP").innerHTML = `Resenär(er): ${passengers}.`;
     document.getElementById("aidP").innerHTML = `Hjälpmedel: ${aid}.`;
     document.getElementById("otherP").innerHTML = `Övrig information: ${otherInfo}.`;   
+    
     // Lägg till rese-kortet i historiken
     // saveHistory();
 }
@@ -239,6 +250,8 @@ function createTripCard() {
 //  }
 
 
+//varje gång knapparna ändras körs funktionen
+roundTripInput.addEventListener("change", returnTrip);
  
 // Eventlyssnare - när användaren klickar på "Bekräfta bokning"
 form.addEventListener("submit", (event) => {

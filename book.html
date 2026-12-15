@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="css/style.css">
     <!-- JavaScript -->
     <script src="js/main.js" defer></script>
+    <script src="js/form.js" defer></script>
     <!-- Webbplatsens titel -->
     <title>Boka färdtjänst</title>
     <!-- Google Fonts -->
@@ -134,6 +135,23 @@
                         <label for="roundtrip">Lägg till en returresa</label>
                     </div>
                 </fieldset> 
+
+                <section id="return-trip-container">
+                    <!-- Avresedatum för returresa-->
+                    <div>
+                        <label for="rdate"><img src="images/calendar-black.svg" class="icon-30px">Avresedatum:</label>
+                        <br>
+                        <input type="date"  id="rdate" name="rdate">
+                    </div>
+                    
+                    <!-- Upphämtningstid för returresa-->
+                    <div>
+                        <label for="rtime"><img src="images/watch-black.svg" class="icon-30px">Upphämtningstid:</label>
+                        <!-- Step = 5-minutersintervaller -->
+                        <br>
+                        <input type="time" step="300" id="rtime" name="rtime">
+                    </div>
+                </section>
 
                 <!-- Textfält för övrig information -->
                 <div>
