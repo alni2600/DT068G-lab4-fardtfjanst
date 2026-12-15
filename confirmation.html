@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/normalize.css">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- JavaScript -->
+    <script src="js/main.js" defer></script>
+    <script src="js/form.js" defer></script>
+    <!-- Webbplatsens titel -->
+    <title>Bokningsbekräftelse</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+</head>
+<body>
+    <header>    
+        <!-- logotypen -->
+        <a href="index.html"><img src="images/are-logo.svg" alt="Startsida" id="logotyp"></a>
+       
+        <!-- nav-lista som döljs i mobilvy -->
+        <nav>
+            <ul id="nav-ul">
+                <li><a href="book.html" class="text-deco-none flex-center"><img src="images/car-black-add.svg" alt="">Boka färdtjänst</a></li>
+                <li><a href="my-trips.html" class="text-deco-none flex-center"><img src="images/car-black.svg" alt="">Mina resor</a></li>
+                <li><a href="account.html" class="text-deco-none flex-center"><img src="images/account-black.svg" alt="">Mitt konto</a></li>
+                <li><a href="contact.html" class="text-deco-none flex-center"><img src="images/phone-black.svg" alt="">Kontakt och hjälp</a></li>
+                <li><a href="info.html" class="text-deco-none flex-center"><img src="images/info-black.svg" alt="">Information om färdtjänst</a></li>
+            </ul>
+        </nav>
+
+        <div id="header-right">
+            <!-- Konto-ikonen-->
+            <a href="account.html"><img src="images/account-white.svg" alt="Mitt konto" id="account-icon" class="icon-30px"></a>
+            <!-- Sökfält -->
+            <div id="search-container" class="white-button">
+                <img src="images/search-white.svg" alt="Sök" id="search-icon" class="icon-30px">
+                <input type="text" id="search-input" placeholder="Sök">
+            </div>
+            <!-- hamburgermenyn -->
+            <a id="burger-menu" class="white-button"><img src="images/menu-white.svg" alt="menu-icon" class="icon-30px">Meny</a>
+        </div>
+        
+    </header>
+
+    <main>  
+        <div id="main-container"> 
+            <h1>Bokningsbekräftelse</h1>
+
+            <div class="flex-row gap1 pb3">
+                <img src="images/check.png" alt="checkruta" id="check">
+                <p class="m0">Du kan redan nu se din bokning i ”Mina resor”. Du kommer även strax få ett bekräftelsemejl till din epost.</p>
+            </div>
+
+            <a href="my-trips.html"><button type="button" class="blue-buttons"><img src="images/car-white.svg" alt="">Mina resor</button></a>
+        </div>
+    </main>
+    
+</body>
+</html>

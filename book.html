@@ -60,14 +60,14 @@
                
                 <!-- Avresa -->
                 <div>
-                    <label for="from"><img src="images/car-directions-black.svg" class="icon-30px">Från:</label>
+                    <label for="from"><img src="images/car-directions-black.svg" class="icon-30px" alt="">Från:</label>
                     <br>
                     <input type="text" id="from" name="from" placeholder="Ex. Gata 1, 123 45 Stad">
                 </div>
                 
                 <!-- Ankomstdestination -->
                  <div>
-                    <label for="to"><img src="images/position-black.svg" class="icon-30px">Till:</label>
+                    <label for="to"><img src="images/position-black.svg" class="icon-30px" alt="">Till:</label>
                     <br>
                     <input type="text" id="to" name="to" placeholder="Ex. Gata 2, 123 45 Stad">
                 </div>
@@ -77,14 +77,14 @@
                 
                 <!-- Avresedatum -->
                 <div>
-                    <label for="date"><img src="images/calendar-black.svg" class="icon-30px">Avresedatum:</label>
+                    <label for="date"><img src="images/calendar-black.svg" class="icon-30px" alt="">Avresedatum:</label>
                     <br>
                     <input type="date"  id="date" name="date">
                 </div>
                 
                 <!-- Upphämtningstid -->
                 <div>
-                    <label for="time"><img src="images/watch-black.svg" class="icon-30px">Upphämtningstid:</label>
+                    <label for="time"><img src="images/watch-black.svg" class="icon-30px" alt="">Upphämtningstid:</label>
                     <!-- Step = 5-minutersintervaller -->
                     <br>
                     <input type="time" step="300" id="time" name="time">
@@ -92,7 +92,7 @@
 
                 <!-- Passagerare -->
                 <fieldset>
-                    <legend><img src="images/person-add-black.svg"  class="icon-30px">Vem ska resa?</legend>
+                    <legend><img src="images/person-add-black.svg"  class="icon-30px" alt="">Vem ska resa?</legend>
                     <div>
                         <input type="radio" id="alone" name="passengers" value="Jag reser ensam" checked>
                         <label for="alone">Jag reser ensam</label>
@@ -107,7 +107,7 @@
                 
                 <!-- Hjälpmedel -->
                 <fieldset>
-                    <legend><img src="images/wheelchair-black.svg"  class="icon-30px">Hjälpmedel</legend>
+                    <legend><img src="images/wheelchair-black.svg"  class="icon-30px" alt="">Hjälpmedel</legend>
                     <div>
                         <input type="radio" id="no-aid" name="aid" value="Inget hjälpmedel" checked>
                         <label for="no-aid">Inget hjälpmedel</label>
@@ -126,7 +126,7 @@
                 
                 <!-- Returresa -->
                 <fieldset>
-                    <legend><img src="images/return-arrows-black.svg"  class="icon-30px">Returresa</legend>
+                    <legend><img src="images/return-arrows-black.svg"  class="icon-30px" alt="">Returresa</legend>
                     <div>
                         <input type="radio" id="oneway" name="return" value="Resan är endast en väg" checked>
                         <label for="oneway">Resan är endast en väg</label>
@@ -136,50 +136,60 @@
                     </div>
                 </fieldset> 
 
-                <section id="return-trip-container">
+                <div id="return-trip-container">
                     <!-- Avresedatum för returresa-->
                     <div>
-                        <label for="rdate"><img src="images/calendar-black.svg" class="icon-30px">Avresedatum:</label>
+                        <label for="rdate"><img src="images/calendar-black.svg" class="icon-30px" alt="">Avresedatum:</label>
                         <br>
                         <input type="date"  id="rdate" name="rdate">
                     </div>
                     
                     <!-- Upphämtningstid för returresa-->
                     <div>
-                        <label for="rtime"><img src="images/watch-black.svg" class="icon-30px">Upphämtningstid:</label>
+                        <label for="rtime"><img src="images/watch-black.svg" class="icon-30px" alt="">Upphämtningstid:</label>
                         <!-- Step = 5-minutersintervaller -->
                         <br>
                         <input type="time" step="300" id="rtime" name="rtime">
                     </div>
-                </section>
+                </div>
 
                 <!-- Textfält för övrig information -->
                 <div>
                     <label for="other-info">Övrig information:</label>
                     <br>
-                    <textarea id="other-info" name="other-info">
-                    </textarea>
+                    <textarea id="other-info" name="other-info"></textarea>
                 </div>
                 
                 <!-- Submit-knapp -->
-                <button type="submit" id="submit-button" class="blue-buttons"><img src="images/check-white.svg"  class="icon-30px">Granska och boka</button>
+                <button type="submit" id="submit-button" class="blue-buttons"><img src="images/check-white.svg" alt="" class="icon-30px">Granska och boka</button>
             </form>
 
             <!-- KORT till MINA RESOR, ska flyttas till annan sida när funktion är på plats -->
-            <section class="my-trip-card-container"> 
-                <h2 id="dayDateYearH2"></h2>
-                <div class="my-trip-card-yellow">
-                    <p id="fromP"></p>
-                    <p id="toP"></p>
-                    <p id="passengerP"></p>
-                    <p id="aidP"></p>
-                    <p>Returresa: </p>
-                    <p id="otherP"></p>
-                </div>
-            </section>
+            <section id="my-trip-card-container"> 
+                <h2>Granska bokning</h2>
 
-            <button type="button" id="cancel-trip" class="blue-buttons"><img src="images/close-white.svg"  class="icon-30px">Avboka resan</button>
+                <div class="my-trip-card-yellow">
+                    <div class="flex-row"><img src="images/calendar-black.svg" class="icon-30px" alt=""><p id="dayDateYearH2" class="p05 m0"></p></div>
+                    <div class="flex-row"><img src="images/car-directions-black.svg" class="icon-30px" alt=""><p id="fromP" class="p05 m0"></p></div>
+                    <div class="flex-row"><img src="images/position-black.svg" class="icon-30px" alt=""><p id="toP" class="p05 m0"></p></div>
+                    <div class="flex-row"><img src="images/person-add-black.svg"  class="icon-30px" alt=""><p id="passengerP" class="p05 m0"></p></div>
+                    <div class="flex-row"><img src="images/wheelchair-black.svg"  class="icon-30px" alt=""><p id="aidP" class="p05 m0"></p></div>
+                    <div class="flex-row"><img src="images/return-arrows-black.svg"  class="icon-30px" alt=""><p id="returnP" class="p05 m0"></p></div>
+                    <div class="flex-row"><p id="otherP"></p></div>
+                </div>
+
+                 <button type="button" id="approve-booking" class="blue-buttons"><img src="images/check-white.svg" alt="" class="icon-30px">Bekräfta bokning</button>
+                 <button type="button" id="edit-booking" class="blue-buttons"><img src="images/edit-white.svg" alt="" class="icon-30px">Tillbaka och ändra bokning</button>
+
+            </section>
         </div>
+
+        <!-- ta bort när sidan är klar -->
+        <section>
+            <div id="history"></div>
+        </section>
+        <button type="button" id="delete" class="blue-buttons">Rensa historik</button>
+
 
     </main>
     

@@ -6,13 +6,20 @@ const fromInput = document.querySelector("#from");
 const toInput = document.querySelector("#to");
 const dateInput = document.querySelector("#date");
 const timeInput = document.querySelector("#time");
+const rDateInput = document.querySelector("#rdate");
+const rTimeInput = document.querySelector("#rtime");
 const otherInfoInput = document.querySelector("#other-info");
 const roundTripInput = document.querySelector("#roundtrip");
 const onewayInput = document.querySelector("#oneway");
 const returnTripContainer = document.querySelector("#return-trip-container");
+const cardContainer = document.querySelector("#my-trip-card-container");
 
+const approveBtn = document.querySelector("#approve-booking");
+const editBtn = document.querySelector("#edit-booking");
+const deleteHistoryBtn = document.querySelector("#delete");
 
 const returnInput = document.querySelector("#return");
+const historySection = document.querySelector("#history");
 const cancelTrip = document.querySelector("#cancel-trip");
 
 //TID OCH DATUM. padStart för att månad och datum alltid ska bestå av två siffror
@@ -97,8 +104,16 @@ function validateForm() {
     if (dateInput.value === "") {
         errorsArr.push("Vänligen uppge datum för avresa.");
     }
-    if (dateInput.value === "") {
+    if (timeInput.value === "") {
         errorsArr.push("Vänligen uppge tid för upphämtning.");
+    }
+    if (roundTripInput.checked) {
+        if (rDateInput.value === "") {
+            errorsArr.push("Ange datum för returresan.");
+    }
+        if (rTimeInput.value === "") {
+            errorsArr.push("Ange tid för returresan.");
+        }
     }
 
     //visa felmeddelanden
@@ -149,109 +164,141 @@ function createTripCard() {
     document.getElementById("toP").innerHTML = `Till: ${to}.`;
     document.getElementById("passengerP").innerHTML = `Resenär(er): ${passengers}.`;
     document.getElementById("aidP").innerHTML = `Hjälpmedel: ${aid}.`;
-    document.getElementById("otherP").innerHTML = `Övrig information: ${otherInfo}.`;   
+    document.getElementById("otherP").innerHTML = `Övrig information: ${otherInfo}`;   
     
-    // Lägg till rese-kortet i historiken
-    // saveHistory();
+    //kollar om radioknappen returresa är ibockad och skriver ut rätt info
+    if (onewayInput.checked){
+        document.getElementById("returnP").innerHTML = `Enkelresa.`;   
+    } else {
+        let rDate = rDateInput.value;
+        let rTime = rTimeInput.value;
+        document.getElementById("returnP").innerHTML = `Returresa: ${rDate}, ${rTime}.`; 
+    }
+
+    cardContainer.style.display = "flex";
+    //tar användaren till toppen av sidan så att bekräftelsen syns
+    window.scrollTo({ top: 0, left: 0});
+
 }
 
 
 /**
  * Sparar historiken i localStorage.
  */
-// function saveHistory() {
-//     // Hämta information från formuläret
-//     let from = fromInput.value;
-//     let to = toInput.value;
-//     let date = dateInput.value;
-//     let time = timeInput.value;
-//     let passenger = passengersInput.value;
-//     let aid = aidInput.value;
-//     let returnTrip = returnInput.value;
+function saveHistory() {
+    // Hämta information från formuläret
+    let from = fromInput.value;
+    let to = toInput.value;
+    let date = dateInput.value;
+    let time = timeInput.value;
+    let otherInfo = otherInfoInput.value;
+    let passenger = document.querySelector('input[name="passengers"]:checked').value;
+    let aid = document.querySelector('input[name="aid"]:checked').value;
+    let returnTrip = document.querySelector('input[name="return"]:checked').value;
+    let rDate = rDateInput.value;   
+    let rTime = rTimeInput.value;
 
-//     //skapa ett objekt som innehåller informationen från formuläret
-//     const tripCardObject = {
-//         from: from,
-//         to: to,
-//         date: date,
-//         time: time,
-//         passenger: passenger,
-//         aid: aid,
-//         returnTrip: returnTrip
-//     }
+    //skapa ett objekt som innehåller informationen från formuläret
+    const tripsObject = {
+        from: from,
+        to: to,
+        date: date,
+        time: time,
+        passenger: passenger,
+        aid: aid,
+        info: otherInfo,
+        rDate: rDate,
+        rTime: rTime
+    }
 
     //hämtar historiken i localStorage
-    // historyArr = loadHistory();
+    historyArr = loadHistory();
 
     //lägger till korten FÖRST i history-arrayen
-    // historyArr.unshift(tripCardObject);
+    historyArr.unshift(tripsObject);
 
     //konverterar arrayen till JSON-sträng 
-    // const historyArrJSON = JSON.stringify(historyArr);
+    const historyArrJSON = JSON.stringify(historyArr);
 
     //sparar i localStorage. Nyckelnamn tripCards och det är informationen i arrayen (i JSON-format) som sparas
-    // localStorage.setItem("tripCards", historyArrJSON);
+    localStorage.setItem("tripCards", historyArrJSON);
 
     //skriver ut historiken på sidan
-//     renderHistory();
-// }
+     renderHistory();
+     console.table(tripsObject);
+}
 
 /**
  * Läser in tidigare historik från localStorage.
  */
-// function loadHistory() {
+function loadHistory() {
     
-//     // Hämta eventuell sparad historik
-//     const localStorageData = localStorage.getItem("tripCards");
+    // Hämta eventuell sparad historik
+    const localStorageData = localStorage.getItem("tripCards");
 
-//     //om localStorageData är null sätter vi den till en tom array
-//     if (localStorageData === null){
-//         return [];
-//     } else {
-//         //omvandlar historyArr till JS (redan deklarerad)
-//         return historyArr = JSON.parse(localStorageData);
-//     }
-// }
+    //om localStorageData är null sätter vi den till en tom array
+    if (localStorageData === null){
+        return [];
+    } else {
+        //omvandlar historyArr till JS (redan deklarerad)
+        return historyArr = JSON.parse(localStorageData);
+    }
+}
 
 /**
  * Visar historiken på sidan.
  */
-// function renderHistory() {
-//     //rensar den utskrivna historiken så att det inte dubbleras
-//     historySection.innerHTML = "";
+function renderHistory() {
+    //rensar den utskrivna historiken så att det inte dubbleras
+    historySection.innerHTML = "";
 
-//     //Hämtar historiken
-//     historyArr = loadHistory();
+    //Hämtar historiken
+    historyArr = loadHistory();
 
     //om historiken är tom behöver vi inte loopa
-//     if (historyArr.length === 0){
-//         return;
-//     }
+    if (historyArr.length === 0){
+        return;
+    }
     
-//     //om det finns värden i arrayen loopar vi igenom arrayen
-//     for (let i = 0; i < historyArr.length; i++) {
-//        //history är ett div-element i html-koden (historySection i js-koden, deklarerad på rad 21)
+    //om det finns värden i arrayen loopar vi igenom arrayen
+    for (let i = 0; i < historyArr.length; i++) {
+       //history är ett div-element i html-koden (historySection i js-koden, deklarerad på rad 21)
 
-//        //skapar <p></p>
-//         const historyPEl = document.createElement("p");
+       //skapar <p></p>
+        const historyPEl = document.createElement("p");
 
-//         //lägger till innehåll i p-taggen
-//         historyPEl.innerHTML = 
-//         `Från: ${historyArr[i].from} <br> 
-//         Till: ${historyArr[i].to} <br> 
-//         När: ${historyArr[i].date} ${historyArr[i].date}  <br> 
-//         Resenär: ${historyArr[i].passenger} <br>
-//         Hjälpmedel: ${historyArr[i].aid} <br>
-//         returnTrip: ${historyArr[i].returnTrip}`
+        //lägger till innehåll i p-taggen
+        historyPEl.innerHTML = 
+        `Från: ${historyArr[i].from} <br> 
+        Till: ${historyArr[i].to} <br> 
+        När: ${historyArr[i].date} ${historyArr[i].time}  <br> 
+        Resenär: ${historyArr[i].passenger} <br>
+        Hjälpmedel: ${historyArr[i].aid} <br>
+        returnTrip: ${historyArr[i].returnTrip}`
         
-//         // lägger till p-taggen med innehåll i vårt div-element
-//         historySection.appendChild(historyPEl);  
-//     }
-//  }
+        // lägger till p-taggen med innehåll i vårt div-element
+        historySection.appendChild(historyPEl);  
+    }
+ }
+
+/**
+ * Raderar hela historiken.
+ */
+function deleteHistory() {
+    // Radera sparad historik från web storage (webbläsarens minne)
+    localStorage.clear();
+
+    // Uppdatera arrayen som lagrat studentkorten, tömmer den
+    historyArr = [];
+
+    //Laddar om sidan. Den testar alltså historyArr.length === 0, och eftersom arrayen är tom stannar sidan där. 
+    renderHistory();
+}
 
 
 //varje gång knapparna ändras körs funktionen
 roundTripInput.addEventListener("change", returnTrip);
+onewayInput.addEventListener("change", returnTrip);
  
 // Eventlyssnare - när användaren klickar på "Bekräfta bokning"
 form.addEventListener("submit", (event) => {
@@ -265,5 +312,23 @@ form.addEventListener("submit", (event) => {
     } else {
         //om något är fel skrivs felmeddelanden ut på sidan
         displayErrors();
+        //tar användaren till toppen av sidan så att felmeddelandena syns
+        window.scrollTo({ top: 0, left: 0});
     }
+});
+
+
+approveBtn.addEventListener("click", () => {
+    // Lägg till rese-kortet i historiken
+    saveHistory();
+    //tar användaren till confirmation.html
+    window.location.href = "confirmation.html";
+});
+
+editBtn.addEventListener("click", () => {
+    cardContainer.style.display = "none";
+});
+
+deleteHistoryBtn.addEventListener("click", () => {
+     deleteHistory();
 });
