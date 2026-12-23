@@ -172,7 +172,7 @@ function createTripCard() {
     } else {
         let rDate = rDateInput.value;
         let rTime = rTimeInput.value;
-        document.getElementById("returnP").innerHTML = `Returresa: ${rDate}, ${rTime}.`; 
+        document.getElementById("returnP").innerHTML = `${rDate}, ${rTime}.`; 
     }
 
     cardContainer.style.display = "flex";
@@ -197,6 +197,7 @@ function saveHistory() {
     let returnTrip = document.querySelector('input[name="return"]:checked').value;
     let rDate = rDateInput.value;   
     let rTime = rTimeInput.value;
+    let veckodag = getWeekday();
 
     //skapa ett objekt som innehåller informationen från formuläret
     const tripsObject = {
@@ -207,8 +208,10 @@ function saveHistory() {
         passenger: passenger,
         aid: aid,
         info: otherInfo,
+        return: returnTrip,
         rDate: rDate,
-        rTime: rTime
+        rTime: rTime,
+        weekday: veckodag
     }
 
     //hämtar historiken i localStorage
@@ -222,10 +225,6 @@ function saveHistory() {
 
     //sparar i localStorage. Nyckelnamn tripCards och det är informationen i arrayen (i JSON-format) som sparas
     localStorage.setItem("tripCards", historyArrJSON);
-
-    //skriver ut historiken på sidan
-     renderHistory();
-     console.table(tripsObject);
 }
 
 /**
@@ -243,56 +242,6 @@ function loadHistory() {
         //omvandlar historyArr till JS (redan deklarerad)
         return historyArr = JSON.parse(localStorageData);
     }
-}
-
-/**
- * Visar historiken på sidan.
- */
-function renderHistory() {
-    //rensar den utskrivna historiken så att det inte dubbleras
-    historySection.innerHTML = "";
-
-    //Hämtar historiken
-    historyArr = loadHistory();
-
-    //om historiken är tom behöver vi inte loopa
-    if (historyArr.length === 0){
-        return;
-    }
-    
-    //om det finns värden i arrayen loopar vi igenom arrayen
-    for (let i = 0; i < historyArr.length; i++) {
-       //history är ett div-element i html-koden (historySection i js-koden, deklarerad på rad 21)
-
-       //skapar <p></p>
-        const historyPEl = document.createElement("p");
-
-        //lägger till innehåll i p-taggen
-        historyPEl.innerHTML = 
-        `Från: ${historyArr[i].from} <br> 
-        Till: ${historyArr[i].to} <br> 
-        När: ${historyArr[i].date} ${historyArr[i].time}  <br> 
-        Resenär: ${historyArr[i].passenger} <br>
-        Hjälpmedel: ${historyArr[i].aid} <br>
-        returnTrip: ${historyArr[i].returnTrip}`
-        
-        // lägger till p-taggen med innehåll i vårt div-element
-        historySection.appendChild(historyPEl);  
-    }
- }
-
-/**
- * Raderar hela historiken.
- */
-function deleteHistory() {
-    // Radera sparad historik från web storage (webbläsarens minne)
-    localStorage.clear();
-
-    // Uppdatera arrayen som lagrat studentkorten, tömmer den
-    historyArr = [];
-
-    //Laddar om sidan. Den testar alltså historyArr.length === 0, och eftersom arrayen är tom stannar sidan där. 
-    renderHistory();
 }
 
 

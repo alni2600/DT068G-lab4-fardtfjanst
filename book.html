@@ -71,10 +71,7 @@
                     <br>
                     <input type="text" id="to" name="to" placeholder="Ex. Gata 2, 123 45 Stad">
                 </div>
-                
-                <!-- Öppna resa i google maps -->
-                <button type="button" id="show-map" class="blue-buttons">Visa karta</button>
-                
+
                 <!-- Avresedatum -->
                 <div>
                     <label for="date"><img src="images/calendar-black.svg" class="icon-30px" alt="">Avresedatum:</label>
@@ -128,8 +125,8 @@
                 <fieldset>
                     <legend><img src="images/return-arrows-black.svg"  class="icon-30px" alt="">Returresa</legend>
                     <div>
-                        <input type="radio" id="oneway" name="return" value="Resan är endast en väg" checked>
-                        <label for="oneway">Resan är endast en väg</label>
+                        <input type="radio" id="oneway" name="return" value="Enkelresa" checked>
+                        <label for="oneway">Enkelresa</label>
                         <br>
                         <input type="radio" id="roundtrip" name="return" value="Lägg till en returresa">
                         <label for="roundtrip">Lägg till en returresa</label>
@@ -168,7 +165,7 @@
             <section id="my-trip-card-container"> 
                 <h2>Granska bokning</h2>
 
-                <div class="my-trip-card-yellow">
+                <div>
                     <div class="flex-row"><img src="images/calendar-black.svg" class="icon-30px" alt=""><p id="dayDateYearH2" class="p05 m0"></p></div>
                     <div class="flex-row"><img src="images/car-directions-black.svg" class="icon-30px" alt=""><p id="fromP" class="p05 m0"></p></div>
                     <div class="flex-row"><img src="images/position-black.svg" class="icon-30px" alt=""><p id="toP" class="p05 m0"></p></div>
@@ -183,14 +180,6 @@
 
             </section>
         </div>
-
-        <!-- ta bort när sidan är klar -->
-        <section>
-            <div id="history"></div>
-        </section>
-        <button type="button" id="delete" class="blue-buttons">Rensa historik</button>
-
-
     </main>
     
 </body>

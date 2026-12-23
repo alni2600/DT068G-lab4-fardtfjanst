@@ -1,13 +1,10 @@
 "use strict";
 
-//hämtar från html och lagrar i variabler
-const showMapButton = document.getElementById("show-map");
-
 //funktion som visar Google Maps med de angivna platserna
-function showMap() {
+function showMap(i) {
     //läser av värdena från input-fälten 
-    const fromInputEl = document.getElementById("from").value;  
-    const toInputEl = document.getElementById("to").value;
+    const fromInputEl = historyArr[i].from;  
+    const toInputEl = historyArr[i].to;
 
     //Kontrollerar att fälten inte är tomma 
     if (fromInputEl.trim() === "" || toInputEl.trim() === "") {
@@ -26,5 +23,39 @@ function showMap() {
         window.open(mapsUrl, "_blank");
 }
 
-// Om användaren klickar på "Visa karta" så körs showMap-funktionen
-showMapButton.addEventListener("click", showMap);
+document.getElementById("history").addEventListener("click", function(event) {
+
+    const button = event.target.closest(".show-map");
+
+    if (!button) return;
+
+    const i = Number(button.dataset.index);
+
+    showMap(i);
+
+});
+
+//funktion som avbokar resan
+function cancelTrip(i) {
+    //på position i tar vi bort 1 objekt
+    historyArr.splice(i, 1);
+  
+    //tar bort resan från localstorage
+    localStorage.setItem("tripCards", JSON.stringify(historyArr));
+
+    //skriver ut vilka resor som finns på sidan
+    renderHistory();
+
+}
+
+document.getElementById("history").addEventListener("click", function(event) {
+
+    const button = event.target.closest(".cancel-trip");
+
+    if (!button) { return; }
+
+    const i = Number(button.dataset.index);
+
+    cancelTrip(i);
+
+});
