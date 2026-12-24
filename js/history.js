@@ -43,7 +43,10 @@ function renderHistory() {
 
     //om historiken är tom behöver vi inte loopa
     if (historyArr.length === 0){
-        historySection.innerHTML = "<p>Du har inga kommande resor.</p>";
+        historySection.innerHTML = 
+         `<p>Du har inga kommande resor.</p>
+         <a href="book.html" class="blue-buttons">
+            <img src="images/car-white-add.svg" alt="" class="icon-30px">Boka ny resa</a>`;
         return;
     }
     
@@ -71,7 +74,7 @@ function renderHistory() {
             <strong>Hjälpmedel:</strong> ${historyArr[i].aid} <br>
             <strong>Retur:</strong>${returnInfo} <br>
             <button type="button" class="blue-buttons m0 show-map" data-index="${i}"}>Öppna resan i Google maps</button>
-            <button type="button" class="blue-buttons m0" data-index="${i}">Ändra resa</button>
+            <button type="button" class="blue-buttons m0 edit-trip" data-index="${i}">Ändra resa</button>
             <button type="button" class="blue-buttons m0 cancel-trip" data-index="${i}">Avboka resa</button>
         </div>`
         
@@ -95,4 +98,3 @@ function deleteHistory() {
     //Laddar om sidan. Den testar alltså historyArr.length === 0, och eftersom arrayen är tom stannar sidan där. 
     renderHistory();
 }
-

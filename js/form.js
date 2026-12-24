@@ -16,7 +16,6 @@ const cardContainer = document.querySelector("#my-trip-card-container");
 
 const approveBtn = document.querySelector("#approve-booking");
 const editBtn = document.querySelector("#edit-booking");
-const deleteHistoryBtn = document.querySelector("#delete");
 
 const returnInput = document.querySelector("#return");
 const historySection = document.querySelector("#history");
@@ -34,11 +33,50 @@ const minuteNow = String(today.getMinutes()).padStart(2, "0");
 //ERRORS/VALIDERING
 const errorListUl = document.querySelector("#errorlist");
 
+// för att kolla om användaren bokar ny resa eller ändrar befintlig
+const editIndex = sessionStorage.getItem("editIndex");
+
 // Array som används för felmeddelanden
 let errorsArr = [];
 
 // Array som innehåller sparade resor
 let historyArr = [];
+
+// Kontrollerar om det är en ny resa som ska bokas, eller om användaren ska ändra en befintlig resa
+if (editIndex !== null) {
+    // ändrar h1 från boka ny resa till ändra resa
+    document.getElementById("h1-book").textContent = "Ändra resa";
+    // hämtar resa från local storage. Omvandlar från JSON till JS-array. Om det inte finns något används istället en tom array (istället för null om inget giltigt värde finns)
+    const trips = JSON.parse(localStorage.getItem("tripCards")) || [];
+    // Hämtar en sparad resa på det index som knappen tillhörde. Number omvandlar sträng till siffra. 
+    const trip = trips[Number(editIndex)];
+
+    if (trip) {
+        fromInput.value = trip.from;
+        toInput.value = trip.to;
+        dateInput.value = trip.date;
+        timeInput.value = trip.time;
+        otherInfoInput.value = trip.info;
+        // hämtar alla passenger, går igenom alla med forEach. När den hittar någon som matcher markeras den radioknappen
+        document.querySelectorAll('input[name="passengers"]').forEach(radio => {
+            radio.checked = radio.value === trip.passenger;
+        });
+        document.querySelectorAll('input[name="aid"]:checked').forEach(radio => {
+            radio.checked = radio.value === trip.aid;
+        });
+        if (trip.return === "Lägg till en returresa") {
+            roundTripInput.checked = true;
+             rDateInput.value = trip.rDate;
+            rTimeInput.value = trip.rTime;
+        } else {
+             onewayInput.checked = true;
+        }
+        returnTrip();
+    }
+} else {
+        document.getElementById("h1-book").textContent = "Boka ny resa";
+}
+
 
 //gör att formulärets datumfält börjar med dagens datum och att inget tidigare datum kan väljas
 function formMinDate () {
@@ -217,8 +255,14 @@ function saveHistory() {
     //hämtar historiken i localStorage
     historyArr = loadHistory();
 
-    //lägger till korten FÖRST i history-arrayen
-    historyArr.unshift(tripsObject);
+    //kontrollerar om det är ny resa eller om befintlig resa ska ändras
+    if (editIndex !== null) {
+        // ändra resa = ändrar befintligt index istället för att lägga till nytt objekt i arrayen
+        historyArr[Number(editIndex)] = tripsObject;
+    } else {
+        // ny resa = lägger till objekt/resa sist i arrayen
+        historyArr.push(tripsObject);
+    }
 
     //konverterar arrayen till JSON-sträng 
     const historyArrJSON = JSON.stringify(historyArr);
@@ -256,7 +300,7 @@ form.addEventListener("submit", (event) => {
     // När formuläret skickas:
     // kör funktionen validateForm som validerar inmatningen och kollar om den är true eller false
     if (validateForm() === true) {
-        //om allt är korrekt ifyllt skapas studentkortet (saveHistory() körs också i createStudentCard())
+        //om allt är korrekt ifyllt skapas resekortet
         createTripCard();
     } else {
         //om något är fel skrivs felmeddelanden ut på sidan
@@ -278,6 +322,3 @@ editBtn.addEventListener("click", () => {
     cardContainer.style.display = "none";
 });
 
-deleteHistoryBtn.addEventListener("click", () => {
-     deleteHistory();
-});

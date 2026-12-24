@@ -48,6 +48,26 @@ function cancelTrip(i) {
 
 }
 
+function editTrip(i){
+    //sparar resans index-nummer tillfälligt i session storage eftersom vi ska byta html-sida och allt laddas om
+    sessionStorage.setItem("editIndex", i);
+    // flyttar användaren till bokningssidan
+    window.location.href = "book.html";
+    
+}
+
+document.getElementById("history").addEventListener("click", function(event) {
+
+    const button = event.target.closest(".edit-trip");
+
+    if (!button) { return; }
+
+    const i = Number(button.dataset.index);
+
+    editTrip(i);
+
+});
+
 document.getElementById("history").addEventListener("click", function(event) {
 
     const button = event.target.closest(".cancel-trip");
