@@ -19,7 +19,6 @@ const editBtn = document.querySelector("#edit-booking");
 
 const returnInput = document.querySelector("#return");
 const historySection = document.querySelector("#history");
-const cancelTrip = document.querySelector("#cancel-trip");
 
 //TID OCH DATUM. padStart för att månad och datum alltid ska bestå av två siffror
 const today = new Date();
@@ -42,6 +41,10 @@ let errorsArr = [];
 // Array som innehåller sparade resor
 let historyArr = [];
 
+// Ändrar h1 till Boka ny resa (den kan ha ändrats tidigare)
+document.getElementById("h1-book").textContent = "Boka ny resa";
+
+
 // Kontrollerar om det är en ny resa som ska bokas, eller om användaren ska ändra en befintlig resa
 if (editIndex !== null) {
     // ändrar h1 från boka ny resa till ändra resa
@@ -50,6 +53,9 @@ if (editIndex !== null) {
     const trips = JSON.parse(localStorage.getItem("tripCards")) || [];
     // Hämtar en sparad resa på det index som knappen tillhörde. Number omvandlar sträng till siffra. 
     const trip = trips[Number(editIndex)];
+
+    // rensar session storage (behövs för att h1 ska bli "Boka ny resa" senare)
+    sessionStorage.removeItem("editIndex");
 
     if (trip) {
         fromInput.value = trip.from;
@@ -61,7 +67,7 @@ if (editIndex !== null) {
         document.querySelectorAll('input[name="passengers"]').forEach(radio => {
             radio.checked = radio.value === trip.passenger;
         });
-        document.querySelectorAll('input[name="aid"]:checked').forEach(radio => {
+        document.querySelectorAll('input[name="aid"]').forEach(radio => {
             radio.checked = radio.value === trip.aid;
         });
         if (trip.return === "Lägg till en returresa") {
@@ -73,8 +79,6 @@ if (editIndex !== null) {
         }
         returnTrip();
     }
-} else {
-        document.getElementById("h1-book").textContent = "Boka ny resa";
 }
 
 
