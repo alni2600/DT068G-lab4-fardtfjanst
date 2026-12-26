@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/normalize.css">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- JavaScript -->
+    <script src="js/main.js" defer></script>
+    <script src="js/recurrent-form.js" defer></script>
+    <!-- Webbplatsens titel -->
+    <title>Boka återkommande färdtjänst</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+</head>
+<body>
+    <header>    
+        <!-- logotypen -->
+        <a href="index.html"><img src="images/are-logo.svg" alt="Startsida" id="logotyp"></a>
+       
+        <!-- nav-lista som döljs i mobilvy -->
+        <nav>
+            <ul id="nav-ul">
+                <li><a href="index.html" class="text-deco-none flex-center"><img src="images/home-black.svg" alt="">Startsida</a></li>
+                <li><a href="book.html" class="text-deco-none flex-center"><img src="images/car-black-add.svg" alt="">Boka ny färdtjänstresa</a></li>
+                <li><a href="book-recurrent.html" class="text-deco-none flex-center"><img src="images/return-arrows-black.svg" alt="">Lägg till återkommande resa</a></li>
+                <li><a href="my-trips.html" class="text-deco-none flex-center"><img src="images/car-black.svg" alt="">Mina resor</a></li>
+                <li><a href="account.html" class="text-deco-none flex-center"><img src="images/account-black.svg" alt="">Mitt konto</a></li>
+                <li><a href="contact.html" class="text-deco-none flex-center"><img src="images/phone-black.svg" alt="">Kontakt och hjälp</a></li>
+                <li><a href="info.html" class="text-deco-none flex-center"><img src="images/info-black.svg" alt="">Information om färdtjänst</a></li>
+            </ul>
+        </nav>
+
+        <div id="header-right">
+            <!-- Konto-ikonen-->
+            <a href="account.html"><img src="images/account-white.svg" alt="Mitt konto" id="account-icon" class="icon-30px"></a>
+            <!-- Sökfält -->
+            <div id="search-container" class="white-button">
+                <img src="images/search-white.svg" alt="Sök" id="search-icon" class="icon-30px">
+                <input type="text" id="search-input" placeholder="Sök">
+            </div>
+            <!-- hamburgermenyn -->
+            <a id="burger-menu" class="white-button"><img src="images/menu-white.svg" alt="menu-icon" class="icon-30px">Meny</a>
+        </div>
+        
+    </header>
+
+    <main>  
+        <div id="main-container"> 
+            <h1>Boka återkommande färdtjänst</h1>
+            <p>Har du en resa som du gör ofta? Om då åker från en plats till en annan en eller flera dagar i veckan (eller varannan vecka) kan du boka en återkommande resa här.</p>
+
+            <!-- Bokningsformulär -->
+            <form id="re-booking-form">
+                <!-- för eventuella felmeddelanden -->
+                <ul id="re-errorlist"></ul>
+               
+                <!-- Avresa -->
+                <div>
+                    <label for="re-from"><img src="images/car-directions-black.svg" class="icon-30px" alt="">Från:</label>
+                    <br>
+                    <input type="text" id="re-from" name="re-from" placeholder="Ex. Gata 1, 123 45 Stad">
+                </div>
+                
+                <!-- Ankomstdestination -->
+                 <div>
+                    <label for="re-to"><img src="images/position-black.svg" class="icon-30px" alt="">Till:</label>
+                    <br>
+                    <input type="text" id="re-to" name="re-to" placeholder="Ex. Gata 2, 123 45 Stad">
+                </div>
+                
+                <!-- Upphämtningstid -->
+                <div>
+                    <label for="re-time"><img src="images/watch-black.svg" class="icon-30px" alt="">Upphämtningstid:</label>
+                    <!-- Step = 5-minutersintervaller -->
+                    <br>
+                    <input type="time" step="300" id="re-time" name="re-time">
+                </div>
+
+                <!-- Vilka veckodagar? -->
+                <fieldset>
+                    <legend><img src="images/calendar-black.svg" class="icon-30px" alt="">Vilken eller vilka veckodagar?</legend>
+                    <input type="checkbox" id="monday" name="weekdays" value="Måndag">
+                    <label for="monday">Måndag</label>
+                    <br>
+                     <input type="checkbox" id="tuesday" name="weekdays" value="Tisdag">
+                    <label for="tuesday">Tisdag</label>
+                    <br>
+                     <input type="checkbox" id="wednesday" name="weekdays" value="Onsdag">
+                    <label for="wednesday">Onsdag</label>
+                    <br>
+                     <input type="checkbox" id="thursday" name="weekdays" value="Torsdag">
+                    <label for="thursday">Torsdag</label>
+                    <br>
+                     <input type="checkbox" id="friday" name="weekdays" value="Fredag">
+                    <label for="friday">Fredag</label>
+                    <br>
+                     <input type="checkbox" id="saturday" name="weekdays" value="Lördag">
+                    <label for="saturday">Lördag</label>
+                    <br>
+                     <input type="checkbox" id="sunday" name="weekdays" value="Söndag">
+                    <label for="sunday">Söndag</label>
+                    <br>
+                </fieldset>
+               
+                <!-- Varje eller varannan vecka? -->
+                <fieldset>
+                    <legend><img src="images/repeat-black.svg"  class="icon-30px" alt="">Hur ofta?</legend>
+                    <div>
+                        <input type="radio" id="every" name="weekly" value="Varje vecka" checked>
+                        <label for="every">Varje vecka</label>
+                        <br>
+                        <input type="radio" id="every-other" name="weekly" value="Varannan vecka">
+                        <label for="every-other">Varannan vecka</label>
+                    </div>
+                </fieldset> 
+
+                <!-- Textfält för övrig information -->
+                <div>
+                    <label for="re-other-info">Övrig information:</label>
+                    <br>
+                    <textarea id="re-other-info" name="re-other-info"></textarea>
+                </div>
+
+                <!-- Submit-knapp -->
+                <button type="submit" id="re-submit-button" class="blue-buttons"><img src="images/check-white.svg" alt="" class="icon-30px">Granska och boka</button>
+            </form>
+
+            <!-- KORT till MINA RESOR -->
+            <section id="my-re-trip-card-container"> 
+                <h2>Granska bokning</h2>
+
+                <div>
+                    <div class="flex-row"><img src="images/car-directions-black.svg" class="icon-30px" alt=""><p id="fromP" class="p05 m0"></p></div>
+                    <div class="flex-row"><img src="images/position-black.svg" class="icon-30px" alt=""><p id="toP" class="p05 m0"></p></div>
+                    <div class="flex-row"><img src="images/watch-black.svg" class="icon-30px" alt=""><p id="timeP" class="p05 m0"></p></div>
+                    <div class="flex-row"><img src="images/calendar-black.svg"  class="icon-30px" alt=""><p id="weekdaysP" class="p05 m0"></p></div>
+                    <div class="flex-row"><img src="images/repeat-black.svg"  class="icon-30px" alt=""><p id="weeklyP" class="p05 m0"></p></div>
+                    <div class="flex-row"><p id="otherP"></p></div>
+                </div>
+
+                 <button type="button" id="re-approve-booking" class="blue-buttons"><img src="images/check-white.svg" alt="" class="icon-30px">Bekräfta bokning</button>
+                 <button type="button" id="re-edit-booking" class="blue-buttons"><img src="images/edit-white.svg" alt="" class="icon-30px">Tillbaka och ändra bokning</button>
+
+            </section>
+        </div>
+    </main>
+    
+</body>
+</html>
