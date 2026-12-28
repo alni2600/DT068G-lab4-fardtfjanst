@@ -27,6 +27,7 @@ body {
 }  
 
 header {
+    width: 100%;
     background-color: var(--dark-blue);
     display: flex;
     justify-content: space-between;
@@ -49,6 +50,7 @@ main {
 }
 
 footer {
+    width: 100%;
     background-color: var(--dark-blue);
     display: flex;
     flex-direction: column;
@@ -194,7 +196,11 @@ h2, h3 {
     display:flex;
     justify-content: center;
     align-items: center;
+    background-color: var(--dark-blue);
     border: 2px solid white;
+    color: white;
+    font-weight: 600;
+    font-size: 1.25rem;
     border-radius: 5px;
     gap: 0.3rem;
     padding: 0.5rem;
@@ -216,7 +222,6 @@ h2, h3 {
     align-items: center;
     margin: 0.5rem;
     max-width: 400px;
-
 }
 
 .yellow-card {
