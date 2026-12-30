@@ -129,7 +129,7 @@ h2, h3 {
     gap: 1rem;
 }
 
-#other-info, #re-other-info {
+#other-info, #re-other-info, #issues {
     width: 100%;
     height: 7rem;
 }
@@ -139,13 +139,15 @@ h2, h3 {
 }
 
 #from, #to, #date, #time, #rdate, #rtime,
-#re-from, #re-to, #re-time {
+#re-from, #re-to, #re-time,
+#contact-phone, #contact-email, #contact-name {
     padding: 0.3rem;
     margin-top: 0.3rem;
 }
 
 #from, #to,
-#re-from, #re-to {
+#re-from, #re-to,
+#contact-phone, #contact-email, #contact-name {
     width: 100%;
 }
 
