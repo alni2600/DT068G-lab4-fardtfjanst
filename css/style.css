@@ -10,7 +10,7 @@
 :root {
     --bg-color: #ffffff;
     --dark-blue: #1F4C6B;
-    --light-blue: #EAF2FA;
+    --light-blue: #b7dbfe;
     --light-yellow: #FBF5EB;
 
 }
@@ -105,7 +105,7 @@ h2, h3 {
     
     /* position */
     position: absolute;
-    z-index: 1; 
+    z-index: 2; 
     left: 0;
     top: 100%;
 }
@@ -186,6 +186,43 @@ h2, h3 {
 
 #errorlist li, #re-errorlist li{
     color: red;
+    }
+
+    /* förbättrar synligheten av fokus (kontrast inte tillräckligt hög med bara E69500, adderar även box-shadow */
+:focus-visible {
+    outline: 6px solid #BD8400;
+    outline-offset: 5px;
+    box-shadow: 0 0 0 5px #ffffff;
+}
+
+.current-page, .current-page a {
+    background-color: var(--light-blue);
+    text-decoration: underline;
+}
+
+.breadcrumbs {
+    list-style: none;
+    display: inline-flex;
+    padding: 0.5rem 1rem 1rem 1rem;
+    z-index: 1;
+}
+
+.breadcrumbs a {
+    text-decoration: none;
+    color: black;
+}
+
+/* lägger till / emellan, källa https://www.w3schools.com/howto/howto_css_breadcrumbs.asp */
+ul.breadcrumbs li+li:before {
+  padding: 8px;
+  color: black;
+  content: "/\00a0";
+}
+
+/* ändrar färg vid hover på breadcrumb-navigeringen */
+ul.breadcrumbs li a:hover, ul.breadcrumbs li a:focus {
+  color: #01447e;
+  text-decoration: underline;
 }
 
 /* ==================
