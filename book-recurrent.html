@@ -47,7 +47,7 @@
                 <label for="search-input">Sök</label>
             </div>
             <!-- hamburgermenyn -->
-            <button id="burger-menu" class="white-button"><img src="images/menu-white.svg" alt="menu-icon" class="icon-30px">Meny</button>
+            <button type="button" id="burger-menu" class="white-button" aria-expanded="false" aria-controls="nav-ul"><img src="images/menu-white.svg" alt="menu-icon" class="icon-30px">Meny</button>
         </div>
         
     </header>
@@ -65,7 +65,8 @@
             <!-- Bokningsformulär -->
             <form id="re-booking-form">
                 <!-- för eventuella felmeddelanden -->
-                <ul id="re-errorlist"></ul>
+                 <!-- tabindex gör att det går att få fokus på listan, aria-attributen gör hjälpmedelsanvändare medvetna om att felmeddelanden dyker upp -->
+                <ul id="re-errorlist" tabindex="-1" aria-live="polite" aria-atomic="true"></ul>
                
                 <!-- Avresa -->
                 <div>
@@ -139,8 +140,8 @@
             </form>
 
             <!-- KORT till MINA RESOR -->
-            <section id="my-re-trip-card-container"> 
-                <h2>Granska bokning</h2>
+            <dialog id="my-re-trip-card-container" aria-labelledby="review-heading" tabindex="-1"> 
+                <h2 id="review-heading">Granska bokning</h2>
 
                 <div>
                     <div class="flex-row"><img src="images/car-directions-black.svg" class="icon-30px" alt=""><p id="fromP" class="p05 m0"></p></div>
@@ -154,7 +155,7 @@
                  <button type="button" id="re-approve-booking" class="blue-buttons"><img src="images/check-white.svg" alt="" class="icon-30px">Bekräfta bokning</button>
                  <button type="button" id="re-edit-booking" class="blue-buttons"><img src="images/edit-white.svg" alt="" class="icon-30px">Tillbaka och ändra bokning</button>
 
-            </section>
+            </dialog>
         </div>
     </main>
     

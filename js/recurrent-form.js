@@ -179,6 +179,8 @@ reForm.addEventListener("submit", (event) => {
     } else {
         //om något är fel skrivs felmeddelanden ut på sidan
         displayReErrors();
+        // gör att felmeddelanden fokuseras även för skärmläsare och tangentbordsnavigering 
+        reErrorListUl.focus();
         //tar användaren till toppen av sidan så att felmeddelandena syns
         window.scrollTo({ top: 0, left: 0});
     }

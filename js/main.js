@@ -8,6 +8,8 @@ const navUlEl = document.getElementById("nav-ul");
 function displayMenu () {
     //lägger till en klass som gör att menyn visas eller döljs med css
     navUlEl.classList.toggle("is-open");
+    //kontrollerar om menyn är stängd eller öppen
+    burgerMenu.setAttribute("aria-expanded", navUlEl.classList.contains("is-open"));
 }
 
 //eventlyssnare på meny-klick

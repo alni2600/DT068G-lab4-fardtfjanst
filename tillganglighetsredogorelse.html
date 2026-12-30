@@ -47,7 +47,7 @@
                 <label for="search-input">Sök</label>
             </div>
             <!-- hamburgermenyn -->
-            <button id="burger-menu" class="white-button"><img src="images/menu-white.svg" alt="menu-icon" class="icon-30px">Meny</button>
+            <button type="button" id="burger-menu" class="white-button" aria-expanded="false" aria-controls="nav-ul"><img src="images/menu-white.svg" alt="menu-icon" class="icon-30px">Meny</button>
         </div>
         
     </header>
@@ -66,23 +66,34 @@
         <p>Bedömningen gjordes den 30 december 2026.</p>
 
         <h2>Hur tillgänglig är webbplatsen?</h2>
-        <p></p>
+        <p>Innehållet på webbplatsen följer delvis de tekniska tillgänglighetskraven i Diggs föreskrifter om tillgänglighet till digital offentlig service. Med "delvis" menar vi att de flesta kraven i standarden EN 301 549 är uppfyllda, men det finns några undantag.</p>
 
         <h2>Innehåll som inte är tillgängligt</h2>
         <p>Det innehåll som beskrivs nedan är på ett eller annat sätt inte tillgängligt.</p>
         <h3>Innehåll som inte följer tillgänglighetskraven</h3>
         <p>Innehållet som beskrivs nedan ska följa tillgänglighetskraven, men gör inte det ännu.</p>
-        <ul>
-            <li>Användning för alla: sökfunktionen i sidhuvudet har ingen funktion.</li>
+        <ul class="ml2">
+            <li>Användning för alla: Sökfunktionen i sidhuvudet har ingen funktion.</li>
             <li>Användning för alla: Kontaktformuläret på den här sidan har ingen bakomliggande funktionalitet och leder ingen vart.</li>
-            <li></li>
+            <li>Användning för alla, men extra problematiskt för de som använder skärmläsare: Informationen som fylls i av användaren i bokningsformulären visas på senare sidor med hjälp av innerHTML. Det är en metod som kan medföra säkerhetsrisker för alla och kan ändra strukturen oväntat för skärmläsaranvändare. Detta hade åtgärdats om utvecklaren hade haft lite mer tid, men hinns inte med under projektets gång.</li>
+            <li>Användning för hjälpmedelsanvändare: granskningsrutor och bokningsbekräftelse fungerar inte optimalt för hjälpmedel.</li>
+            <li>Användning för alla: Inget bekräftelsemejl kommer skickas ut när en bokning eller avbokning är bekräftad. Det står på bekräftelsesidorna att så kommer att göras.</li>
         </ul>
         
         <h2>Innehåll som är oskäligt betungande att göra tillgängligt</h2>
-        <p></p>
-        <p></p>
+        <ul class="ml2">
+            <li>Sökfunktionen i sidhuvudet har ingen funktion. Denna funktion har skaparen av webbplatsen ingen kunskap om ännu, utan kommer lära sig det i senare kurser. Därför visas endast sökrutan visuellt.</li>
+            <li>Kontaktformuläret på den här sidan har ingen bakomliggande funktionalitet och leder ingen vart. Det skickas inte heller ut bekräftelsemejl vid bokning eller mejl för avbokningsbekräftelse vid avbokning. Det är även detta på grund av att webbplatsens utvecklare kommer att lära sig den bakomliggande funktionaliteten i senare kurser.</li>
+        </ul>
+        <p>Vi bedömer att det för närvarande är oskäligt betungande för oss att göra webbplatsen helt tillgänglig. Därför har vi undantagit innehållet som beskrivs nedan från tillgänglighetskraven. Vi har undantagit innehållet med stöd av 12 § lagen om tillgänglighet till digital offentlig service.</p>
+
         <h2>Innehåll som är undantaget från tillgänglighetskraven</h2>
-        <p></p>
+        <p>Följande innehåll är undantaget tillgänglighetskraven enligt 9 §:</p>
+        <ul class="ml2">
+            <li>Kartor som inte är avsedda för navigering.</li>
+            <li>Digital service från tredje part som varken har finansierats eller tagits fram av den berörda offentliga aktören eller står under dess kontroll.</li>
+        </ul>
+        <p>Innehållet som beskrivs nedan omfattas av något av undantagen i 9 § lagen om tillgänglighet till digital offentlig service. Det betyder att innehållet inte behöver följa tillgänglighetskraven.</p>
 
         <h2>Kontakta oss angående webbplatsens tillgänglighet</h2>
         <h3>Gör en tillgänglighetsbegäran</h3>
@@ -94,7 +105,7 @@
         <h2>Tillsyn</h2>
         <p>Om du tycker att vi inte följer reglerna om tillgänglighet till digital offentlig service kan du göra en anmälan till Myndigheten för digital förvaltning (Digg). Digg är tillsynsmyndighet enligt lagen om tillgänglighet till digital offentlig service och har i uppgift att övervaka att digital offentlig service lever upp till tillgänglighetskraven som följer av lagen. </p>
         <p>Du kan anmäla följande till Digg:</p>
-        <ul>
+        <ul class="ml2">
             <li>Att du tycker att innehållet på vår webbplats inte uppfyller tillgänglighetskraven. </li>
             <li>Att du tycker att vår tillgänglighetsredogörelse har brister.</li>
             <li>Att du vill att Digg granskar vår bedömning att det är oskäligt betungande att göra innehållet på webbplatsen helt tillgängligt.</li>
@@ -116,33 +127,35 @@
             <!-- Hade inte tid till bakomliggande funktionalitet -->
             <h2>Kontaktformulär</h2>
             <p>Om du vill vara anonym behöver du inte fylla i ditt namn eller dina kontaktuppgifter.</p>
-            <div>
-                <label for="contact-name"><img src="images/account-black.svg" class="icon-30px" alt="">Ditt namn:</label>
-                <br>
-                <input type="text" id="contact-name" name="name" placeholder="Skriv ditt namn här">
-            </div>
             
-            <div>
-                <label for="contact-email"><img src="images/email-at-black.svg" class="icon-30px" alt="">Din epostadress:</label>
-                <br>
-                <input type="email" id="contact-email" name="email" placeholder="Skriv din epostadress här">
+            <form>
+                <div>
+                    <label for="contact-name"><img src="images/account-black.svg" class="icon-30px" alt="">Ditt namn:</label>
+                    <br>
+                    <input type="text" id="contact-name" name="name" placeholder="Skriv ditt namn här">
+                </div>
+                
+                <div>
+                    <label for="contact-email"><img src="images/email-at-black.svg" class="icon-30px" alt="">Din epostadress:</label>
+                    <br>
+                    <input type="email" id="contact-email" name="email" placeholder="Skriv din epostadress här">
+                </div>
+
+                <div>
+                    <label for="contact-phone"><img src="images/phone-black.svg" class="icon-30px" alt="">Ditt telefonnummer:</label>
+                    <br>
+                    <input type="tel" id="contact-phone" name="phone" placeholder="Skriv ditt telefonnummer här">
+                </div>
+
+                <div>
+                    <label for="issues">Ditt meddelande:</label>
+                    <br>
+                    <textarea id="issues" name="issues"></textarea>
+                </div>
+
+                <button type="submit" id="submit-form" class="blue-buttons"><img src="images/check-white.svg" alt="" class="icon-30px">Skicka meddelande</button>
             </div>
-
-            <div>
-                <label for="contact-phone"><img src="images/phone-black.svg" class="icon-30px" alt="">Din epostadress:</label>
-                <br>
-                <input type="phone" id="contact-phone" name="phone" placeholder="Skriv ditt telefonnummer här">
-            </div>
-
-            <div>
-                <label for="issues">Ditt meddelande:</label>
-                <br>
-                <textarea id="issues" name="issues"></textarea>
-            </div>
-
-            <button type="button" id="submit-form" class="blue-buttons"><img src="images/check-white.svg" alt="" class="icon-30px">Skicka meddelande</button>
-
-         </div>
+        </form>
     </main>
 
     <footer>
@@ -166,7 +179,7 @@
        
             <div>
                 <h2>Om webbplatsen</h2>
-                <a href="tillganglighetsredogorelse.html">Tillgänglighetsredogörelse</a>
+                <a href="tillganglighetsredogorelse.html">Tillgänglighets&shy;redogörelse</a>
              </div>
         </div>
 

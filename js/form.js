@@ -217,10 +217,11 @@ function createTripCard() {
         document.getElementById("returnP").innerHTML = `${rDate}, ${rTime}.`; 
     }
 
-    cardContainer.style.display = "flex";
+    cardContainer.showModal();
+    // flyttar fokus till rutan som öppnas
+    approveBtn.focus();
     //tar användaren till toppen av sidan så att bekräftelsen syns
     window.scrollTo({ top: 0, left: 0});
-
 }
 
 
@@ -311,6 +312,8 @@ form.addEventListener("submit", (event) => {
         displayErrors();
         //tar användaren till toppen av sidan så att felmeddelandena syns
         window.scrollTo({ top: 0, left: 0});
+        // flyttar fokus till errorlist vid tangentbordsnavigering/skärmläsning (det görs inte automatiskt)
+        errorListUl.focus();
     }
 });
 
@@ -323,6 +326,6 @@ approveBtn.addEventListener("click", () => {
 });
 
 editBtn.addEventListener("click", () => {
-    cardContainer.style.display = "none";
+    cardContainer.close();
 });
 

@@ -47,7 +47,7 @@
                 <label for="search-input">Sök</label>
             </div>
             <!-- hamburgermenyn -->
-            <button id="burger-menu" class="white-button"><img src="images/menu-white.svg" alt="menu-icon" class="icon-30px">Meny</button>
+            <button type="button" id="burger-menu" class="white-button" aria-expanded="false" aria-controls="nav-ul"><img src="images/menu-white.svg" alt="menu-icon" class="icon-30px">Meny</button>
         </div>
         
     </header>
@@ -64,7 +64,10 @@
             <!-- Bokningsformulär -->
             <form id="booking-form">
                 <!-- för eventuella felmeddelanden -->
-                <ul id="errorlist"></ul>
+                <!-- jag har lagt till aria-live="polite" eftersom jag vill att skärmläsare också ska ta del av ändringarna --> 
+                <!-- aria-atomic="true" har jag lagt till för att hela innehållet ska läsas upp när det förändras-->
+                <!-- tabindex="-1" gör att ett element som normalt inte kan få fokus ändå kan fokuseras med JavaScript, utan att läggas till i den vanliga Tab-ordningen. -->
+                <ul id="errorlist" tabindex="-1" aria-live="polite" aria-atomic="true"></ul>
                
                 <!-- Avresa -->
                 <div>
@@ -170,8 +173,9 @@
             </form>
 
             <!-- KORT till MINA RESOR -->
-            <section id="my-trip-card-container"> 
-                <h2>Granska bokning</h2>
+            <!-- tabindex gör att elementet blir "fokuserbart" och aria-labelledby ger dialogen namnet som h2 har -->
+            <dialog id="my-trip-card-container" aria-labelledby="review-heading" tabindex="-1"> 
+                <h2 id="review-heading">Granska bokning</h2>
 
                 <div>
                     <div class="flex-row"><img src="images/calendar-black.svg" class="icon-30px" alt=""><p id="dayDateYearH2" class="p05 m0"></p></div>
@@ -186,7 +190,7 @@
                  <button type="button" id="approve-booking" class="blue-buttons"><img src="images/check-white.svg" alt="" class="icon-30px">Bekräfta bokning</button>
                  <button type="button" id="edit-booking" class="blue-buttons"><img src="images/edit-white.svg" alt="" class="icon-30px">Tillbaka och ändra bokning</button>
 
-            </section>
+            </dialog>
         </div>
     </main>
     

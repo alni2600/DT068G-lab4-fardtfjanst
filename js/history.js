@@ -139,7 +139,7 @@ function renderHistory() {
  * Skapar ett kort avbokning 
  */
 function createCancelCard() {
-    cancellationCardContainer.style.display = "flex";
+    cancellationCardContainer.showModal();
     //tar användaren till toppen av sidan så att bekräftelsen syns
     window.scrollTo({ top: 0, left: 0});
 }
@@ -222,7 +222,7 @@ cancellationBtn.addEventListener("click", () => {
 
 goBackBtn.addEventListener("click", () => {
     // Avbryter avbokningen, tar användaren tillbaka till mina sidor
-    cancellationCardContainer.style.display = "none";
+    cancellationCardContainer.close();
     // det sparade indexet nollställs
     tripToCancel = null;
     // nollställer vilken typ av resa det är
